@@ -15,7 +15,7 @@
     (function () { try { if (localStorage.getItem('tundenxin_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {} })();
   </script>
   <link rel="stylesheet" href="src/styles/style.css?v=8.6">
-  <link rel="stylesheet" href="src/styles/theme-light.css?v=3.2">
+  <link rel="stylesheet" href="src/styles/theme-light.css?v=3.9">
   <link rel="icon" type="image/png" href="src/assets/images/icons/genshin-icon.png">
 
   <!-- Vercel Web Analytics -->
@@ -84,7 +84,7 @@
           <button type="button" class="game-tab-btn active" data-filter-game="all">
             <span class="game-tab-all-icon">ALL</span>
             <span class="tab-label">Tất Cả</span>
-            <span class="tab-badge">37</span>
+            <span class="tab-badge">36</span>
           </button>
           <button type="button" class="game-tab-btn" data-filter-game="genshin">
             <img src="src/assets/images/games/game-genshin.webp" alt="Genshin Impact" class="game-tab-img">
@@ -116,19 +116,19 @@
             <span class="tab-label">Neverness to Everness</span>
             <span class="tab-badge">3</span>
           </button>
-          <button type="button" class="game-tab-btn" data-filter-game="dna">
-            <img src="src/assets/images/games/game-dna.jpg" alt="Duet Night Abyss" class="game-tab-img">
-            <span class="tab-label">Duet Night Abyss</span>
-            <span class="tab-badge">2</span>
-          </button>
           <button type="button" class="game-tab-btn" data-filter-game="aniimo">
             <img src="src/assets/images/games/game-aniimo.png" alt="Aniimo" class="game-tab-img">
             <span class="tab-label">Aniimo</span>
             <span class="tab-badge">2</span>
           </button>
-          <button type="button" class="game-tab-btn" data-filter-game="other">
-            <span class="tab-icon">🎮</span>
-            <span class="tab-label">Game Khác</span>
+          <button type="button" class="game-tab-btn" data-filter-game="where-winds-meet">
+            <img src="src/assets/images/games/game-wwm.png" alt="Where Winds Meet" class="game-tab-img">
+            <span class="tab-label">Where Winds Meet</span>
+            <span class="tab-badge">1</span>
+          </button>
+          <button type="button" class="game-tab-btn" data-filter-game="azur-promillia">
+            <img src="src/assets/images/games/game-azur-promillia.png" alt="Azur Promillia" class="game-tab-img">
+            <span class="tab-label">Azur Promillia</span>
             <span class="tab-badge">1</span>
           </button>
         </div>
@@ -148,10 +148,8 @@
               <img src="src/assets/images/games/game-genshin.webp" alt="Genshin Impact" class="game-group-avatar">
               <div>
                 <h3>Genshin Impact</h3>
-                <small>12 Tool (7 VIP + 5 Miễn Phí) • MiHoyoverse</small>
               </div>
             </div>
-            <span class="game-group-tag">✦ Hệ thống tool Genshin Impact PC và Mobile cao cấp nhất.</span>
           </div>
 
           <div class="tool-grid">
@@ -940,10 +938,8 @@
               <img src="src/assets/images/games/game-wuwa.png" alt="Wuthering Waves" class="game-group-avatar">
               <div>
                 <h3>Wuthering Waves</h3>
-                <small>5 Tool VIP • Kuro Games</small>
               </div>
             </div>
-            <span class="game-group-tag">✦ Tool Wuthering Waves & Solo Leveling Arise mượt mà, đầy đủ tính năng.</span>
           </div>
 
           <div class="tool-grid">
@@ -1282,10 +1278,8 @@
               <img src="src/assets/images/games/game-hsr.webp" alt="Honkai: Star Rail" class="game-group-avatar">
               <div>
                 <h3>Honkai: Star Rail</h3>
-                <small>3 Tool VIP • MiHoyoverse</small>
               </div>
             </div>
-            <span class="game-group-tag">✦ Tool tự động cày cuốc, tăng tốc chiến đấu và khám phá Vũ Trụ Mô Phỏng.</span>
           </div>
 
           <div class="tool-grid">
@@ -1490,11 +1484,8 @@
               <img src="src/assets/images/games/game-zzz.webp" alt="Zenless Zone Zero" class="game-group-avatar">
               <div>
                 <h3>Zenless Zone Zero</h3>
-                <small>4 Tool VIP • MiHoyoverse</small>
               </div>
             </div>
-            <span class="game-group-tag">✦ Tool chiến đấu, né đòn phản xạ và cày Lỗ Hổng Số 0 cho ZZZ PC &
-              Android.</span>
           </div>
 
           <div class="tool-grid">
@@ -1763,10 +1754,8 @@
               <img src="src/assets/images/games/game-endfield.webp" alt="Arknights: Endfield" class="game-group-avatar">
               <div>
                 <h3>Arknights: Endfield</h3>
-                <small>5 Tool VIP • Hypergryph / Gryphline</small>
               </div>
             </div>
-            <span class="game-group-tag">✦ Tool trải nghiệm sớm siêu phẩm thế giới mở Arknights: Endfield.</span>
           </div>
 
           <div class="tool-grid">
@@ -2092,11 +2081,8 @@
               <img src="src/assets/images/games/game-nte.webp" alt="Neverness to Everness" class="game-group-avatar">
               <div>
                 <h3>Neverness to Everness (NTE)</h3>
-                <small>3 Tool VIP • Hotta Studio / Perfect World</small>
               </div>
             </div>
-            <span class="game-group-tag">✦ Tool đô thị siêu nhiên NTE: Dị năng, tốc độ xe đua, ESP khám phá thành
-              phố.</span>
           </div>
 
           <div class="tool-grid">
@@ -2296,152 +2282,6 @@
           </div>
         </div>
         <!-- =========================================================
-           GAME SECTION: DUET NIGHT ABYSS (DNA)
-           ========================================================= -->
-        <div class="game-group-section" data-game-key="dna">
-          <div class="game-group-header">
-            <div class="game-group-title-wrap">
-              <img src="src/assets/images/games/game-dna.jpg" alt="Duet Night Abyss" class="game-group-avatar">
-              <div>
-                <h3>Duet Night Abyss</h3>
-                <small>2 Tool VIP • Pan Studio / Hero Entertainment</small>
-              </div>
-            </div>
-            <span class="game-group-tag">✦ Tool bắn súng và chặt chém tự do Duet Night Abyss mượt mà, không giới
-              hạn.</span>
-          </div>
-
-          <div class="tool-grid">
-            <!-- Tool: UniDNA -->
-            <article class="tool-card tool-pc-card" data-tool-name="unidna" data-game="dna">
-              <div class="tool-card-header-row">
-                <div class="tool-header-left">
-                  <img src="src/assets/images/tools/tool-unidna.png" alt="UniDNA" class="tool-app-icon"
-                    onerror="this.onerror=null;this.src='src/assets/images/icons/genshin-icon.png'">
-                  <div class="tool-card-title-group">
-                    <small>DUET NIGHT ABYSS PC</small>
-                    <h3>UniDNA ( PC )</h3>
-                  </div>
-                </div>
-              </div>
-              <div class="tool-copy">
-                <div class="tool-policy-box">
-                  <ul class="tool-policy-list">
-                    <li>Thời gian bắt đầu tính sau khi bạn kích hoạt.</li>
-                    <li>Không bảo hành nếu lỗi từ phía người mua.</li>
-                    <li>Không hoàn tiền.</li>
-                  </ul>
-                  <details class="tool-policy-more">
-                    <summary class="tool-policy-more-btn">
-                      <span class="toggle-text"></span>
-                    </summary>
-                    <ul class="tool-policy-list tool-policy-list-extra">
-                      <li>Xem phần FAQ (góc trái màn hình) để biết cách nhập key.</li>
-                      <li>Nếu có vấn đề bạn có thể vào các kênh Liên Hệ ở góc để được hỗ trợ.</li>
-                      <li>Nếu sản phẩm hết hàng, vui lòng liên hệ Discord để mua hàng.</li>
-                    </ul>
-                  </details>
-                </div>
-
-                <div class="tool-paid-notice">
-                  <span class="paid-icon">🔑</span>
-                  <span><strong>LƯU Ý:</strong> Cần mua key mới có thể sử dụng</span>
-                </div>
-
-                <div class="tool-pricing-box">
-                  <div class="pricing-box-head">
-                    <span>BẢNG GIÁ KEY:</span>
-                    <small>Kích hoạt tự động</small>
-                  </div>
-                  <div class="pricing-tags-grid">
-
-                    <div class="price-item">
-                      <span class="price-duration">7 Ngày</span>
-                      <span class="price-val">140.000đ</span>
-                    </div>
-                    <div class="price-item highlight">
-                      <span class="price-duration">30 Ngày</span>
-                      <span class="price-val">300.000đ</span>
-                    </div>
-                    <div class="price-item" style="grid-column: span 2;">
-                      <span class="price-duration">1 Ngày</span>
-                      <span class="price-val">65.000đ</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="tool-actions">
-                <a class="download btn-buy-key-mini" href="https://shop.wibuzstore.com/join/1505" target="_blank"
-                  rel="noopener">🛒 &nbsp; MUA KEY ↗</a>
-              </div>
-            </article>
-            <!-- Tool: Minty-DNA -->
-            <article class="tool-card tool-pc-card" data-tool-name="minty-dna" data-game="dna">
-              <div class="tool-card-header-row">
-                <div class="tool-header-left">
-                  <img src="src/assets/images/tools/tool-minty-dna.png" alt="Minty-DNA" class="tool-app-icon"
-                    onerror="this.onerror=null;this.src='src/assets/images/icons/genshin-icon.png'">
-                  <div class="tool-card-title-group">
-                    <small>DUET NIGHT ABYSS PC</small>
-                    <h3>Minty-DNA ( PC )</h3>
-                  </div>
-                </div>
-              </div>
-              <div class="tool-copy">
-                <div class="tool-policy-box">
-                  <ul class="tool-policy-list">
-                    <li>Thời gian bắt đầu tính sau khi bạn kích hoạt.</li>
-                    <li>Không bảo hành nếu lỗi từ phía người mua.</li>
-                    <li>Không hoàn tiền.</li>
-                  </ul>
-                  <details class="tool-policy-more">
-                    <summary class="tool-policy-more-btn">
-                      <span class="toggle-text"></span>
-                    </summary>
-                    <ul class="tool-policy-list tool-policy-list-extra">
-                      <li>Xem phần FAQ (góc trái màn hình) để biết cách nhập key.</li>
-                      <li>Nếu có vấn đề bạn có thể vào các kênh Liên Hệ ở góc để được hỗ trợ.</li>
-                      <li>Nếu sản phẩm hết hàng, vui lòng liên hệ Discord để mua hàng.</li>
-                    </ul>
-                  </details>
-                </div>
-
-                <div class="tool-paid-notice">
-                  <span class="paid-icon">🔑</span>
-                  <span><strong>LƯU Ý:</strong> Cần mua key mới có thể sử dụng</span>
-                </div>
-
-                <div class="tool-pricing-box">
-                  <div class="pricing-box-head">
-                    <span>BẢNG GIÁ KEY:</span>
-                    <small>Kích hoạt tự động</small>
-                  </div>
-                  <div class="pricing-tags-grid">
-
-                    <div class="price-item">
-                      <span class="price-duration">3 Ngày</span>
-                      <span class="price-val">70.000đ</span>
-                    </div>
-                    <div class="price-item">
-                      <span class="price-duration">7 Ngày</span>
-                      <span class="price-val">135.000đ</span>
-                    </div>
-                    <div class="price-item highlight" style="grid-column: span 2;">
-                      <span class="price-duration">30 Ngày</span>
-                      <span class="price-val">240.000đ</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="tool-actions">
-                <a class="download btn-buy-key-mini" href="https://shop.wibuzstore.com/join/1505" target="_blank"
-                  rel="noopener">🛒 &nbsp; MUA KEY ↗</a>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- =========================================================
            GAME SECTION: ANIIMO (PC)
            ========================================================= -->
         <div class="game-group-section" data-game-key="aniimo">
@@ -2450,11 +2290,8 @@
               <img src="src/assets/images/games/game-aniimo.png" alt="Aniimo" class="game-group-avatar">
               <div>
                 <h3>Aniimo</h3>
-                <small>2 Tool VIP • Pawprint Interactive</small>
               </div>
             </div>
-            <span class="game-group-tag">✦ Tool độc quyền cho tựa game thế giới mở Aniimo PC hỗ trợ cày cấp, bắt thú và
-              khám phá.</span>
           </div>
 
           <div class="tool-grid">
@@ -2587,34 +2424,31 @@
         </div>
 
         <!-- =========================================================
-           GAME SECTION: GAME KHÁC (BLUE PROTOCOL) (OTHER)
+           GAME SECTION: WHERE WINDS MEET (WWM)
            ========================================================= -->
-        <div class="game-group-section" data-game-key="other">
+        <div class="game-group-section" data-game-key="where-winds-meet">
           <div class="game-group-header">
             <div class="game-group-title-wrap">
-              <span class="game-badge-icon">🎮</span>
+              <img src="src/assets/images/games/game-wwm.png" alt="Where Winds Meet" class="game-group-avatar">
               <div>
-                <h3>Game Khác (Blue Protocol: Star Resonance)</h3>
-                <small>1 Tool VIP • Bandai Namco</small>
+                <h3>Where Winds Meet</h3>
               </div>
             </div>
-            <span class="game-group-tag">✦ Tổng hợp tool cho Blue Protocol: Star Resonance.</span>
           </div>
 
           <div class="tool-grid">
-            <!-- Tool: Minty-BP | Blue Protocol: Star Resonance -->
-            <article class="tool-card tool-pc-card" data-tool-name="minty-bp | blue protocol: star resonance"
-              data-game="other">
+            <!-- Tool: Echo (Where Winds Meet) -->
+            <article class="tool-card tool-pc-card" data-tool-name="echo where winds meet wwm pc" data-game="where-winds-meet">
               <div class="tool-card-header-row">
                 <div class="tool-header-left">
-                  <img src="src/assets/images/tools/tool-minty-bp-blue-protocol-star-resonance.png"
-                    alt="Minty-BP | Blue Protocol: Star Resonance" class="tool-app-icon"
-                    onerror="this.onerror=null;this.src='src/assets/images/icons/genshin-icon.png'">
+                  <img src="src/assets/images/tools/tool-echo-wwm.png" alt="Echo (Where Winds Meet)"
+                    class="tool-app-icon" onerror="this.onerror=null;this.src='src/assets/images/games/game-wwm.png'">
                   <div class="tool-card-title-group">
-                    <small>BLUE PROTOCOL PC</small>
-                    <h3>Minty-BP | Blue Protocol: Star Resonance ( PC )</h3>
+                    <small>WHERE WINDS MEET PC</small>
+                    <h3>Echo ( PC )</h3>
                   </div>
                 </div>
+                <span class="status-badge status-green"><span class="status-indicator-dot green"></span></span>
               </div>
               <div class="tool-copy">
                 <div class="tool-policy-box">
@@ -2646,10 +2480,93 @@
                     <small>Kích hoạt tự động</small>
                   </div>
                   <div class="pricing-tags-grid">
-
                     <div class="price-item">
                       <span class="price-duration">3 Ngày</span>
+                      <span class="price-val">80.000đ</span>
+                    </div>
+                    <div class="price-item">
+                      <span class="price-duration">7 Ngày</span>
                       <span class="price-val">120.000đ</span>
+                    </div>
+                    <div class="price-item">
+                      <span class="price-duration">14 Ngày</span>
+                      <span class="price-val">200.000đ</span>
+                    </div>
+                    <div class="price-item highlight">
+                      <span class="price-duration">30 Ngày</span>
+                      <span class="price-val">340.000đ</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tool-actions">
+                <a class="download btn-buy-key-mini" href="https://shop.wibuzstore.com/join/1505" target="_blank"
+                  rel="noopener">🛒 &nbsp; MUA KEY ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- =========================================================
+           GAME SECTION: AZUR PROMILLIA
+           ========================================================= -->
+        <div class="game-group-section" data-game-key="azur-promillia">
+          <div class="game-group-header">
+            <div class="game-group-title-wrap">
+              <img src="src/assets/images/games/game-azur-promillia.png" alt="Azur Promillia" class="game-group-avatar">
+              <div>
+                <h3>Azur Promillia</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="tool-grid">
+            <!-- Tool: Mitsu (Azur Promillia) -->
+            <article class="tool-card tool-pc-card" data-tool-name="mitsu azur promillia promilia pc" data-game="azur-promillia">
+              <div class="tool-card-header-row">
+                <div class="tool-header-left">
+                  <img src="src/assets/images/tools/tool-mitsu-azur.png" alt="Mitsu (Azur Promillia)"
+                    class="tool-app-icon" onerror="this.onerror=null;this.src='src/assets/images/games/game-azur-promillia.png'">
+                  <div class="tool-card-title-group">
+                    <small>AZUR PROMILLIA PC</small>
+                    <h3>Mitsu ( PC )</h3>
+                  </div>
+                </div>
+                <span class="status-badge status-green"><span class="status-indicator-dot green"></span></span>
+              </div>
+              <div class="tool-copy">
+                <div class="tool-policy-box">
+                  <ul class="tool-policy-list">
+                    <li>Thời gian bắt đầu tính sau khi bạn kích hoạt.</li>
+                    <li>Không bảo hành nếu lỗi từ phía người mua.</li>
+                    <li>Không hoàn tiền.</li>
+                  </ul>
+                  <details class="tool-policy-more">
+                    <summary class="tool-policy-more-btn">
+                      <span class="toggle-text"></span>
+                    </summary>
+                    <ul class="tool-policy-list tool-policy-list-extra">
+                      <li>Xem phần FAQ (góc trái màn hình) để biết cách nhập key.</li>
+                      <li>Nếu có vấn đề bạn có thể vào các kênh Liên Hệ ở góc để được hỗ trợ.</li>
+                      <li>Nếu sản phẩm hết hàng, vui lòng liên hệ Discord để mua hàng.</li>
+                    </ul>
+                  </details>
+                </div>
+
+                <div class="tool-paid-notice">
+                  <span class="paid-icon">🔑</span>
+                  <span><strong>LƯU Ý:</strong> Cần mua key mới có thể sử dụng</span>
+                </div>
+
+                <div class="tool-pricing-box">
+                  <div class="pricing-box-head">
+                    <span>BẢNG GIÁ KEY:</span>
+                    <small>Kích hoạt tự động</small>
+                  </div>
+                  <div class="pricing-tags-grid">
+                    <div class="price-item">
+                      <span class="price-duration">3 Ngày</span>
+                      <span class="price-val">105.000đ</span>
                     </div>
                     <div class="price-item">
                       <span class="price-duration">7 Ngày</span>
@@ -2657,7 +2574,7 @@
                     </div>
                     <div class="price-item highlight" style="grid-column: span 2;">
                       <span class="price-duration">30 Ngày</span>
-                      <span class="price-val">320.000đ</span>
+                      <span class="price-val">260.000đ</span>
                     </div>
                   </div>
                 </div>
@@ -2800,7 +2717,7 @@
   </div>
 
   <script src="src/scripts/shared/theme.js?v=2" defer></script>
-  <script src="src/scripts/shared/notice.js" defer></script>
+  <script src="src/scripts/shared/notice.js?v=2" defer></script>
   <script src="src/scripts/shared/nav.js" defer></script>
   <script src="src/scripts/pages/home.js?v=8.5" defer></script>
 </body>

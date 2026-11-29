@@ -33,6 +33,7 @@
         <div class="tx-notice-warning-box">
           <ul class="tx-notice-list">
             <li>Tool Genshin <span class="tx-danger-tag">KHÔNG AN TOÀN</span>, nên mua <strong class="tx-tool-highlight">Unicore</strong> <em>(AMD là lựa chọn ngon nhất)</em></li>
+            <li>Mua <strong class="tx-tool-highlight">Slash</strong> được tặng kèm theo Bypass Genshin và nhiều game khác</li>
             <li>Xem hướng dẫn tải tool <a href="guide.html" class="tx-guide-link">tại đây ↗</a></li>
           </ul>
         </div>
