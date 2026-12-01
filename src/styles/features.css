@@ -1,0 +1,394 @@
+/* ==========================================================================
+   TRANG TÍNH NĂNG TOOL
+   - Desktop (> 992px): Sidebar dọc bên trái + Nội dung bên phải
+   - Mobile (<= 992px): Bảng chọn Game 2 cột -> Chọn Game -> Đề xuất Tool
+   Tương thích Dark Mode (Viền chữ đen mỏng) & Light Mode
+   ========================================================================== */
+
+.features-portal-page .docs-article-panel {
+  max-width: 960px;
+}
+
+.features-portal-page .docs-gitbook-page {
+  max-width: 920px;
+}
+
+/* Header bài viết từng Tool trong panel riêng */
+.feat-panel-top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.feat-panel-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.feat-panel-icon {
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 12px !important;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: none !important;
+  box-shadow: none !important;
+  display: block;
+}
+
+.feat-panel-icon-fallback {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.feat-panel-meta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.feat-panel-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.feat-guide-cta,
+.feat-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+/* Danh sách tính năng chuẩn hàng dọc phân cấp (disc -> circle) */
+.features-portal-page .docs-gitbook-page .markdown details.expandable {
+  margin: 8px 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.features-portal-page .docs-gitbook-page .markdown details.expandable > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.features-portal-page .docs-gitbook-page .markdown details.expandable > summary::-webkit-details-marker {
+  display: none;
+}
+
+.features-portal-page .docs-gitbook-page .markdown details.expandable[open] > summary {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.features-portal-page .docs-gitbook-page .markdown details.expandable[open] > summary .expandable-chevron {
+  transform: rotate(90deg);
+}
+
+.features-portal-page .docs-gitbook-page .markdown details.expandable .expandable-body {
+  padding: 12px 18px 14px 20px;
+}
+
+.features-portal-page .docs-gitbook-page .markdown details.expandable ul,
+.features-portal-page .feat-markdown-body ul {
+  display: block !important;
+  list-style-type: disc;
+  margin: 4px 0 !important;
+  padding-left: 22px !important;
+}
+
+.features-portal-page .docs-gitbook-page .markdown details.expandable ul ul,
+.features-portal-page .feat-markdown-body ul ul {
+  list-style-type: circle;
+  margin: 5px 0 7px !important;
+  padding-left: 22px !important;
+}
+
+.features-portal-page .docs-gitbook-page .markdown details.expandable ul ul ul,
+.features-portal-page .feat-markdown-body ul ul ul {
+  list-style-type: square;
+  margin: 4px 0 !important;
+  padding-left: 20px !important;
+}
+
+.features-portal-page .feat-markdown-body li {
+  display: list-item;
+  margin: 5px 0;
+  font-size: 13.8px;
+  line-height: 1.58;
+  overflow-wrap: break-word;
+}
+
+.features-portal-page .feat-markdown-body li > p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   MOBILE ONLY (<= 992px): Bảng chọn Game 2 cột + Đề xuất Tool theo Game
+   ========================================================================== */
+.feat-mobile-picker {
+  display: none;
+}
+
+.feat-mobile-tool-box {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+}
+
+.feat-mobile-tool-box[hidden] {
+  display: none !important;
+}
+
+.feat-mobile-tool-heading {
+  font-size: 12.5px;
+  font-weight: 800;
+  margin-bottom: 9px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.feat-mobile-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.feat-mobile-tool-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.feat-mobile-tool-btn img {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.feat-mobile-tool-btn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dark Theme */
+html[data-theme="dark"] .feat-toggle-btn,
+html[data-theme="dark"] .feat-panel-meta-badge {
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .feat-toggle-btn:hover {
+  background: rgba(37, 99, 235, 0.3);
+  border-color: rgba(96, 165, 250, 0.55);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .feat-guide-cta {
+  background: rgba(37, 99, 235, 0.22);
+  border: 1px solid rgba(96, 165, 250, 0.38);
+  color: #bfdbfe;
+}
+
+html[data-theme="dark"] .feat-guide-cta:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .feat-panel-icon-fallback {
+  background: rgba(37, 99, 235, 0.25);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  color: #93c5fd;
+}
+
+html[data-theme="dark"] .feat-mobile-tool-box {
+  background: rgba(19, 26, 41, 0.68);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+html[data-theme="dark"] .feat-mobile-tool-heading {
+  color: #93c5fd;
+}
+
+html[data-theme="dark"] .feat-mobile-tool-btn {
+  background: rgba(26, 35, 53, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+}
+
+html[data-theme="dark"] .feat-mobile-tool-btn.active {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+
+/* Light Theme */
+html:not([data-theme="dark"]) .feat-toggle-btn,
+html:not([data-theme="dark"]) .feat-panel-meta-badge {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+}
+
+html:not([data-theme="dark"]) .feat-guide-cta {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+}
+
+html:not([data-theme="dark"]) .feat-guide-cta:hover {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+html:not([data-theme="dark"]) .feat-panel-icon-fallback {
+  background: #dbeafe;
+  border: 1px solid #93c5fd;
+  color: #1d4ed8;
+}
+
+html:not([data-theme="dark"]) .feat-mobile-tool-box {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+html:not([data-theme="dark"]) .feat-mobile-tool-heading {
+  color: #1d4ed8;
+}
+
+html:not([data-theme="dark"]) .feat-mobile-tool-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+}
+
+html:not([data-theme="dark"]) .feat-mobile-tool-btn.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+/* Khi chưa chọn tool (cả PC & Mobile): để trống khu vực nội dung phải / phía dưới */
+body.features-awaiting-selection .docs-content-topbar,
+body.features-awaiting-selection .docs-content-body-wrap {
+  display: none !important;
+}
+
+@media (max-width: 992px) {
+  body.guide-page.features-portal-page,
+  body.guide-page.guide-portal-page {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    max-height: none !important;
+    display: block !important;
+    padding-top: 64px !important;
+  }
+  body.guide-page.features-portal-page .docs-portal-wrapper,
+  body.guide-page.features-portal-page .docs-portal-layout,
+  body.guide-page.features-portal-page .docs-main-content,
+  body.guide-page.features-portal-page .docs-content-body-wrap,
+  body.guide-page.features-portal-page .docs-article-view,
+  body.guide-page.guide-portal-page .docs-portal-wrapper,
+  body.guide-page.guide-portal-page .docs-portal-layout,
+  body.guide-page.guide-portal-page .docs-main-content,
+  body.guide-page.guide-portal-page .docs-content-body-wrap,
+  body.guide-page.guide-portal-page .docs-article-view {
+    flex: none !important;
+    display: block !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    min-height: 0 !important;
+  }
+  body.guide-page.guide-portal-page.guide-mobile-awaiting .docs-content-topbar,
+  body.guide-page.guide-portal-page.guide-mobile-awaiting .docs-content-body-wrap {
+    display: none !important;
+  }
+  body.guide-page.features-portal-page .docs-portal-wrapper,
+  body.guide-page.guide-portal-page .docs-portal-wrapper {
+    padding: 8px 10px 24px !important;
+  }
+  body.guide-page.features-portal-page .docs-main-content,
+  body.guide-page.guide-portal-page .docs-main-content {
+    padding: 10px 10px 80px !important;
+  }
+  .feat-mobile-picker {
+    display: block;
+    padding: 4px 2px 10px;
+  }
+  .feat-mobile-picker .game-filter-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .feat-mobile-picker .game-tab-img {
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 6px !important;
+    display: inline-block !important;
+    border: none !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) !important;
+    margin: 0 !important;
+  }
+  .feat-mobile-picker .game-tab-all-icon {
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 768px) {
+  .feat-panel-top-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
