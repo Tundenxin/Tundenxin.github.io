@@ -53,3 +53,15 @@ if (clearBtn) {
     searchInput.focus();
   });
 }
+
+document.querySelectorAll('[data-copy-text]').forEach((el) => {
+  el.addEventListener('click', () => {
+    const text = el.dataset.copyText;
+    if (!text || !navigator.clipboard) return;
+    navigator.clipboard.writeText(text).then(() => {
+      const origTitle = el.title;
+      el.title = 'Đã chép: ' + text;
+      setTimeout(() => { el.title = origTitle; }, 1500);
+    }).catch(() => {});
+  });
+});
