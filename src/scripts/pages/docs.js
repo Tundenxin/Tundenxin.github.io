@@ -24,7 +24,7 @@ function setupCopyBtn(btnId, link, feedbackText = '✓ Đã chép link!') {
 }
 function initDocsCopy() {
   setupCopyBtn('copyShikaBtn', 'https://gofile.io/d/2tPMUx67');
-  setupCopyBtn('copyUnicoreBtn', 'https://gofile.io/d/uCpNZVbJ');
+  setupCopyBtn('copyUnicoreBtn', 'https://gofile.io/d/WlGz4Pvt');
   setupCopyBtn('copyDmshbyBtn', 'https://gofile.io/d/LFsW9PZA');
 }
 
