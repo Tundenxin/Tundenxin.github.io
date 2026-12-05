@@ -160,6 +160,11 @@
               <span class="docs-nav-text">Lỗi KVA Shadow (KPTI)</span>
               <span class="docs-badge badge-fix">FIX</span>
             </button>
+            <button type="button" class="docs-nav-btn" data-target="panel-trouble-waku" data-tool="fix-loi-waku">
+              <img src="src/assets/images/tools/tool-waku.jpg" alt="Fix Lỗi Waku" class="docs-nav-icon">
+              <span class="docs-nav-text">Fix Lỗi Waku</span>
+              <span class="docs-badge badge-fix">FIX</span>
+            </button>
           </div>
         </div>
 
@@ -682,7 +687,7 @@
             <button type="button" class="game-tab-btn" data-filter-game="troubleshooting">
               <span class="game-tab-all-icon">🛠️</span>
               <span class="tab-label">Khắc phục sự cố</span>
-              <span class="tab-badge">11</span>
+              <span class="tab-badge">12</span>
             </button>
             <button type="button" class="game-tab-btn" data-filter-game="faq">
               <span class="game-tab-all-icon">❓</span>
@@ -1224,7 +1229,7 @@
               <h1 class="docs-gitbook-title">FIX ERRORS</h1>
             </header>
             <div class="markdown">
-              <p>Tổng hợp 10 hướng dẫn sửa lỗi thường gặp nhất khi cài đặt và sử dụng tool.</p>
+              <p>Tổng hợp 11 hướng dẫn sửa lỗi thường gặp nhất khi cài đặt và sử dụng tool.</p>
               <div class="docs-troubleshoot-grid">
                 <a href="#man-xanh-crash" class="docs-troubleshoot-card js-quick-doc-link" data-target="panel-trouble-bsod">
                   <div class="docs-troubleshoot-icon">💻</div>
@@ -1275,6 +1280,11 @@
                   <div class="docs-troubleshoot-icon">⚡</div>
                   <div class="docs-troubleshoot-title">Lỗi KVA Shadow (KPTI)</div>
                   <p class="docs-troubleshoot-desc">Disable KVA Shadow bằng 2 lệnh Terminal (Admin) giúp cải thiện hiệu năng.</p>
+                </a>
+                <a href="#fix-loi-waku" class="docs-troubleshoot-card js-quick-doc-link" data-target="panel-trouble-waku">
+                  <div class="docs-troubleshoot-icon">🩹</div>
+                  <div class="docs-troubleshoot-title">Fix Lỗi Waku</div>
+                  <p class="docs-troubleshoot-desc">Mở Command Prompt (Admin), chạy 2 lệnh tắt chặn driver &amp; HVCI rồi khởi động lại máy.</p>
                 </a>
               </div>
             </div>
@@ -1654,6 +1664,51 @@
               <ol start="3">
                 <li>Sau khi nhập xong 2 lệnh trên thì khởi động lại máy</li>
               </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- 11. Fix Lỗi Waku -->
+        <section class="video-panel doc-guide-panel docs-article-panel" id="panel-trouble-waku">
+          <div class="docs-gitbook-page">
+            <header class="docs-gitbook-header">
+              <div class="docs-gitbook-crumbs">Khắc phục sự cố / FIX ERRORS</div>
+              <h1 class="docs-gitbook-title">Fix Lỗi Waku</h1>
+            </header>
+            <div class="markdown">
+              <p>Hướng dẫn khắc phục lỗi khi chạy tool <strong>Waku Alpha/Lofi</strong> bằng <strong>Command Prompt (Admin)</strong>.</p>
+
+              <h2 id="waku-buoc-1" class="heading"><a href="#waku-buoc-1" class="heading-anchor" aria-label="Link to Bước 1">#</a>1. Tìm kiếm Command Prompt chạy với quyền Admin</h2>
+              <p>Mở tìm kiếm Windows (nhấn phím <code class="inline-code">Win</code>), gõ <strong>Command Prompt</strong> và chọn <strong>Run as administrator</strong> (chạy với quyền Admin).</p>
+              <figure class="figure" style="max-width: 360px;">
+                <img src="src/assets/images/guides/guide-cmd-admin.png" alt="Tìm kiếm Command Prompt chạy với quyền Admin" loading="lazy" class="inline-image" style="max-width: 360px !important;"/>
+              </figure>
+
+              <h2 id="waku-buoc-2" class="heading"><a href="#waku-buoc-2" class="heading-anchor" aria-label="Link to Bước 2">#</a>2. Dán 2 lệnh này vào (dán từng lệnh 1 rồi nhấn Enter)</h2>
+              <p>Sao chép và dán từng lệnh dưới đây vào cửa sổ <strong>Command Prompt (Admin)</strong> rồi nhấn <code class="inline-code">Enter</code> sau mỗi lệnh:</p>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-title">Command Prompt (Admin) — Lệnh 1</span>
+                  <button type="button" class="copy-button" aria-label="Copy code" title="Copy lệnh 1">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  </button>
+                </div>
+                <pre class="code-pre"><code>reg add "HKLM\SYSTEM\CurrentControlSet\Control\CI\Config" /v VulnerableDriverBlocklistEnable /t REG_DWORD /d 0 /f</code></pre>
+              </div>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <span class="code-title">Command Prompt (Admin) — Lệnh 2</span>
+                  <button type="button" class="copy-button" aria-label="Copy code" title="Copy lệnh 2">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  </button>
+                </div>
+                <pre class="code-pre"><code>reg add "HKLM\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity" /v Enabled /t REG_DWORD /d 0 /f</code></pre>
+              </div>
+
+              <h2 id="waku-buoc-3" class="heading"><a href="#waku-buoc-3" class="heading-anchor" aria-label="Link to Bước 3">#</a>3. Khởi động lại máy</h2>
+              <p>Sau khi chạy xong cả 2 lệnh trên, hãy <strong>khởi động lại máy tính (Restart)</strong> để áp dụng thay đổi rồi mở lại tool Waku.</p>
             </div>
           </div>
         </section>
