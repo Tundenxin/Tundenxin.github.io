@@ -48,8 +48,6 @@
       btn.addEventListener('click', () => {
         document.body.classList.remove('guide-mobile-awaiting');
         navBtn.click();
-        toolGrid.querySelectorAll('.feat-mobile-tool-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
         const targetPanel = document.getElementById(targetId);
         if (targetPanel) {
           window.requestAnimationFrame(() => {
@@ -83,6 +81,7 @@
         return;
       }
 
+      if (window.txMobilePickerCollapse) window.txMobilePickerCollapse.expand();
       // Khi mới chọn game -> ẩn nội dung bên dưới và đề xuất danh sách tool hướng dẫn của game đó
       document.body.classList.add('guide-mobile-awaiting');
       renderProposedGuides(groupKey, groupLabel);
@@ -93,24 +92,40 @@
     if (!navBtn) return;
     document.body.classList.remove('guide-mobile-awaiting');
     const targetId = navBtn.dataset.target;
+    const textEl = navBtn.querySelector('.docs-nav-text');
+    const itemLabel = textEl ? textEl.textContent.trim() : navBtn.textContent.trim();
+    const navIcon = navBtn.querySelector('.docs-nav-icon');
     const parentGroup = navBtn.closest('.docs-nav-group.is-collapsible');
     const groupKey = parentGroup ? parentGroup.dataset.group : (targetId === 'panel-faq' ? 'faq' : '');
+
+    let gameLabel = '';
+    let iconSrc = navIcon ? navIcon.src : '';
 
     if (groupKey === 'faq') {
       gameTabs.forEach((t) => t.classList.toggle('active', t.dataset.filterGame === 'faq'));
       if (toolBox) toolBox.hidden = true;
+      gameLabel = 'Câu hỏi thường gặp (FAQ)';
     } else if (groupKey) {
       const matchTab = gameTabs.find((t) => t.dataset.filterGame === groupKey);
       if (matchTab) {
         gameTabs.forEach((t) => t.classList.toggle('active', t === matchTab));
         const lbl = matchTab.querySelector('.tab-label');
-        renderProposedGuides(groupKey, lbl ? lbl.textContent.trim() : groupKey);
+        gameLabel = lbl ? lbl.textContent.trim() : groupKey;
+        if (!iconSrc) {
+          const tabImg = matchTab.querySelector('.game-tab-img');
+          if (tabImg) iconSrc = tabImg.src;
+        }
+        renderProposedGuides(groupKey, gameLabel);
         if (toolGrid) {
           toolGrid.querySelectorAll('.feat-mobile-tool-btn').forEach((b) => {
             b.classList.toggle('active', b.dataset.target === targetId);
           });
         }
       }
+    }
+
+    if (window.txMobilePickerCollapse) {
+      window.txMobilePickerCollapse.collapse(gameLabel, itemLabel, iconSrc);
     }
   }
 
@@ -133,10 +148,14 @@
     }
   }
 
-  // Khi bấm các nút chuyển nhanh trong FAQ (hoặc Sửa lỗi), đảm bảo hiện nội dung trên Mobile
+  // Khi bấm các nút chuyển nhanh trong FAQ (hoặc Sửa lỗi), đảm bảo hiện nội dung và thu gọn bảng chọn
   document.querySelectorAll('.js-quick-doc-link, .js-switch-to-fix').forEach((el) => {
     el.addEventListener('click', () => {
       document.body.classList.remove('guide-mobile-awaiting');
+      window.requestAnimationFrame(() => {
+        const activeBtn = document.querySelector('.docs-nav-btn.is-active');
+        if (activeBtn) syncPickerWithNavBtn(activeBtn);
+      });
     });
   });
 })();

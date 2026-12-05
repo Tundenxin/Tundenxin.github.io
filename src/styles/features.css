@@ -368,6 +368,78 @@ body.features-awaiting-selection .docs-content-body-wrap {
     display: block;
     padding: 4px 2px 10px;
   }
+  .feat-mobile-collapsed-bar {
+    display: none;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+  }
+  .feat-mobile-picker.is-collapsed .feat-mobile-collapsed-bar {
+    display: flex;
+  }
+  .feat-mobile-picker.is-collapsed .game-filter-tabs,
+  .feat-mobile-picker.is-collapsed .feat-mobile-tool-box {
+    display: none !important;
+  }
+  .feat-mobile-collapsed-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+  .feat-mobile-collapsed-icon {
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 6px !important;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .feat-mobile-collapsed-text {
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .feat-mobile-collapsed-action {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  html[data-theme="dark"] .feat-mobile-collapsed-bar {
+    background: rgba(19, 26, 41, 0.88);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #f8fafc;
+  }
+  html[data-theme="dark"] .feat-mobile-collapsed-action {
+    background: rgba(37, 99, 235, 0.28);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    color: #93c5fd;
+  }
+  html:not([data-theme="dark"]) .feat-mobile-collapsed-bar {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(37, 99, 235, 0.28);
+    color: #0f172a;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+  }
+  html:not([data-theme="dark"]) .feat-mobile-collapsed-action {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    color: #1d4ed8;
+  }
   .feat-mobile-picker .game-filter-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }

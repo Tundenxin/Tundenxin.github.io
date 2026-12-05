@@ -634,4 +634,53 @@
   }
   window.addEventListener('hashchange', initDeepLink);
   window.addEventListener('popstate', initDeepLink);
+
+  // ------------------------------------------------------------------------
+  // HELPER THU GỌN BẢNG CHỌN MOBILE SAU KHI ĐÃ CHỌN GAME & TOOL/HƯỚNG DẪN
+  // ------------------------------------------------------------------------
+  window.txMobilePickerCollapse = {
+    collapse(gameLabel, itemLabel, iconSrc) {
+      const picker = document.getElementById('featMobilePicker');
+      if (!picker) return;
+      let bar = picker.querySelector('.feat-mobile-collapsed-bar');
+      if (!bar) {
+        bar = document.createElement('button');
+        bar.type = 'button';
+        bar.className = 'feat-mobile-collapsed-bar';
+        bar.innerHTML =
+          '<span class="feat-mobile-collapsed-info">' +
+            '<img class="feat-mobile-collapsed-icon" alt="" hidden>' +
+            '<span class="feat-mobile-collapsed-text"></span>' +
+          '</span>' +
+          '<span class="feat-mobile-collapsed-action">🔄 Đổi Game / Tool ▾</span>';
+        bar.addEventListener('click', () => {
+          window.txMobilePickerCollapse.expand();
+        });
+        picker.insertBefore(bar, picker.firstChild);
+      }
+
+      const iconEl = bar.querySelector('.feat-mobile-collapsed-icon');
+      const textEl = bar.querySelector('.feat-mobile-collapsed-text');
+      if (iconEl) {
+        if (iconSrc) {
+          iconEl.src = iconSrc;
+          iconEl.hidden = false;
+        } else {
+          iconEl.hidden = true;
+        }
+      }
+      if (textEl) {
+        const cleanGame = (gameLabel || '').trim();
+        const cleanItem = (itemLabel || '').trim();
+        textEl.textContent = cleanGame && cleanItem && cleanGame !== cleanItem
+          ? `${cleanGame} · ${cleanItem}`
+          : (cleanItem || cleanGame || 'Đã chọn mục');
+      }
+      picker.classList.add('is-collapsed');
+    },
+    expand() {
+      const picker = document.getElementById('featMobilePicker');
+      if (picker) picker.classList.remove('is-collapsed');
+    }
+  };
 })();

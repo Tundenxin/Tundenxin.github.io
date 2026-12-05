@@ -62,20 +62,35 @@
   function syncMobilePickerWithNavBtn(navBtn) {
     if (!navBtn) return;
     const targetId = navBtn.dataset.target;
+    const textEl = navBtn.querySelector('.docs-nav-text');
+    const toolLabel = textEl ? textEl.textContent.trim() : navBtn.textContent.trim();
+    const navIcon = navBtn.querySelector('.docs-nav-icon');
     const parentGroup = navBtn.closest('.docs-nav-group.is-collapsible');
     const gameKey = parentGroup ? parentGroup.dataset.group : '';
+    let gameLabel = '';
+    let iconSrc = navIcon ? navIcon.src : '';
+
     if (gameKey) {
       const matchTab = gameTabs.find((t) => t.dataset.filterGame === gameKey);
       if (matchTab) {
         gameTabs.forEach((t) => t.classList.toggle('active', t === matchTab));
         const lbl = matchTab.querySelector('.tab-label');
-        renderProposedTools(gameKey, lbl ? lbl.textContent.trim() : gameKey);
+        gameLabel = lbl ? lbl.textContent.trim() : gameKey;
+        if (!iconSrc) {
+          const tabImg = matchTab.querySelector('.game-tab-img');
+          if (tabImg) iconSrc = tabImg.src;
+        }
+        renderProposedTools(gameKey, gameLabel);
         if (toolGrid) {
           toolGrid.querySelectorAll('.feat-mobile-tool-btn').forEach((b) => {
             b.classList.toggle('active', b.dataset.target === targetId);
           });
         }
       }
+    }
+
+    if (window.txMobilePickerCollapse && targetId !== 'panel-faq') {
+      window.txMobilePickerCollapse.collapse(gameLabel, toolLabel, iconSrc);
     }
   }
 
@@ -134,6 +149,7 @@
       const gameLabel = labelEl ? labelEl.textContent.trim() : gameKey;
 
       gameTabs.forEach((t) => t.classList.toggle('active', t === tab));
+      if (window.txMobilePickerCollapse) window.txMobilePickerCollapse.expand();
       // Khi vừa chọn game -> để trống phần tính năng cho tới khi bấm chọn tool
       document.body.classList.add('features-awaiting-selection');
       renderProposedTools(gameKey, gameLabel);
