@@ -2298,13 +2298,19 @@ html[data-theme="dark"] .files-search-box input {
 }
 
 html[data-theme="dark"] .docs-sidebar,
-html[data-theme="dark"] body.guide-page .docs-sidebar,
+html[data-theme="dark"] body.guide-page .docs-sidebar {
+  background: #141519 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
 html[data-theme="dark"] .docs-main-content,
 html[data-theme="dark"] body.guide-page .docs-main-content {
-  background: rgba(17, 24, 39, 0.54) !important;
-  backdrop-filter: blur(20px) saturate(145%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
-  border-color: rgba(148, 163, 184, 0.18) !important;
+  background: #121316 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
 }
 
 html[data-theme="dark"] .docs-quick-card,
@@ -2317,10 +2323,20 @@ html[data-theme="dark"] .guide-collapsible-wrapper,
 html[data-theme="dark"] .docs-table-wrapper,
 html[data-theme="dark"] .video-panel,
 html[data-theme="dark"] .doc-guide-panel {
-  background: rgba(15, 21, 34, 0.56) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  border-color: rgba(148, 163, 184, 0.18) !important;
+  background: #191b21 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-theme="dark"] .docs-gitbook-page .markdown details.expandable {
+  background: #191b21 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-theme="dark"] .docs-gitbook-page .markdown details.expandable[open] {
+  background: #1e2129 !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
 }
 
 html[data-theme="dark"] .docs-main-content .video-panel,

@@ -250,8 +250,8 @@ html[data-theme="dark"] .feat-panel-icon-fallback {
 }
 
 html[data-theme="dark"] .feat-mobile-tool-box {
-  background: rgba(19, 26, 41, 0.68);
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: #191b21;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 html[data-theme="dark"] .feat-mobile-tool-heading {
@@ -259,8 +259,8 @@ html[data-theme="dark"] .feat-mobile-tool-heading {
 }
 
 html[data-theme="dark"] .feat-mobile-tool-btn {
-  background: rgba(26, 35, 53, 0.78);
-  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: #1e2028;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   color: #e2e8f0;
 }
 
@@ -322,6 +322,53 @@ html:not([data-theme="dark"]) .feat-mobile-tool-btn.active {
 body.features-awaiting-selection .docs-content-topbar,
 body.features-awaiting-selection .docs-content-body-wrap {
   display: none !important;
+}
+
+.feat-empty-prompt {
+  display: none;
+}
+
+@media (min-width: 993px) {
+  body.features-awaiting-selection .feat-empty-prompt {
+    display: flex;
+    flex: 1 1 0%;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 40px 24px;
+    user-select: none;
+  }
+}
+
+.feat-empty-arrow {
+  width: 136px;
+  height: 76px;
+  flex-shrink: 0;
+  color: #ef4444;
+  filter: drop-shadow(0 6px 20px rgba(239, 68, 68, 0.5));
+  animation: featArrowPointLeft 1.6s ease-in-out infinite;
+}
+
+.feat-empty-text {
+  font-family: 'Space Grotesk', 'Be Vietnam Pro', sans-serif;
+  font-size: clamp(28px, 2.8vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+}
+
+html:not([data-theme="dark"]) .feat-empty-arrow {
+  color: #dc2626;
+  filter: drop-shadow(0 6px 16px rgba(220, 38, 38, 0.35));
+}
+
+html:not([data-theme="dark"]) .feat-empty-text {
+  color: #0f172a;
+}
+
+@keyframes featArrowPointLeft {
+  0%, 100% { transform: translateX(4px); }
+  50% { transform: translateX(-8px); }
 }
 
 @media (max-width: 992px) {
@@ -419,9 +466,13 @@ body.features-awaiting-selection .docs-content-body-wrap {
     flex-shrink: 0;
     white-space: nowrap;
   }
+  html[data-theme="dark"] .feat-mobile-picker .game-tab-btn:not(.active) {
+    background: #1e2028 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
   html[data-theme="dark"] .feat-mobile-collapsed-bar {
-    background: rgba(19, 26, 41, 0.88);
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: #191b21;
+    border: 1px solid rgba(56, 189, 248, 0.32);
     color: #f8fafc;
   }
   html[data-theme="dark"] .feat-mobile-collapsed-action {
