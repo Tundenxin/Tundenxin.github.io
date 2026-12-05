@@ -1,39 +1,13 @@
 (function () {
-  // Luôn bắt đầu ở trạng thái để trống nội dung (chưa chọn game/tool nào)
-  function resetToEmptyInitialState() {
-    document.body.classList.add('features-awaiting-selection');
-    document.querySelectorAll('.docs-nav-btn.is-active').forEach((b) => {
-      if (b.dataset.target !== 'panel-faq') b.classList.remove('is-active');
-    });
-    document.querySelectorAll('.docs-article-panel.is-active').forEach((p) => {
-      if (p.id !== 'panel-faq') p.classList.remove('is-active');
-    });
-    document.querySelectorAll('.docs-nav-group.is-collapsible').forEach((g) => {
-      g.classList.add('is-collapsed');
-      const lbl = g.querySelector('.docs-group-label');
-      if (lbl) lbl.setAttribute('aria-expanded', 'false');
-    });
-
-    const toc = document.getElementById('docsTocContainer');
-    if (toc) toc.style.display = 'none';
-
-    if (window.history && window.history.replaceState && window.location.search) {
-      window.history.replaceState(null, '', window.location.pathname);
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      window.requestAnimationFrame(resetToEmptyInitialState);
-    });
-  } else {
-    window.requestAnimationFrame(resetToEmptyInitialState);
-  }
-
   const gameTabs = Array.from(document.querySelectorAll('#featureGameFilterTabs .game-tab-btn'));
   const toolBox = document.getElementById('featMobileToolBox');
   const toolBoxTitle = document.getElementById('featMobileToolBoxTitle');
   const toolGrid = document.getElementById('featMobileToolGrid');
+
+  const initialParams = new URLSearchParams(window.location.search);
+  const initialHasExplicitTool = Boolean(
+    initialParams.get('tool') || window.location.hash.replace('#', '').trim()
+  );
 
   function renderProposedTools(gameKey, gameLabel) {
     if (!toolBox || !toolGrid) return;
@@ -85,6 +59,74 @@
     toolBox.hidden = false;
   }
 
+  function syncMobilePickerWithNavBtn(navBtn) {
+    if (!navBtn) return;
+    const targetId = navBtn.dataset.target;
+    const parentGroup = navBtn.closest('.docs-nav-group.is-collapsible');
+    const gameKey = parentGroup ? parentGroup.dataset.group : '';
+    if (gameKey) {
+      const matchTab = gameTabs.find((t) => t.dataset.filterGame === gameKey);
+      if (matchTab) {
+        gameTabs.forEach((t) => t.classList.toggle('active', t === matchTab));
+        const lbl = matchTab.querySelector('.tab-label');
+        renderProposedTools(gameKey, lbl ? lbl.textContent.trim() : gameKey);
+        if (toolGrid) {
+          toolGrid.querySelectorAll('.feat-mobile-tool-btn').forEach((b) => {
+            b.classList.toggle('active', b.dataset.target === targetId);
+          });
+        }
+      }
+    }
+  }
+
+  // Luôn bắt đầu ở trạng thái để trống nội dung trừ khi URL chỉ định sẵn ?tool=... hoặc #hash
+  function resetToEmptyInitialState() {
+    document.body.classList.add('features-awaiting-selection');
+    document.querySelectorAll('.docs-nav-btn.is-active').forEach((b) => {
+      if (b.dataset.target !== 'panel-faq') b.classList.remove('is-active');
+    });
+    document.querySelectorAll('.docs-article-panel.is-active').forEach((p) => {
+      if (p.id !== 'panel-faq') p.classList.remove('is-active');
+    });
+    document.querySelectorAll('.docs-nav-group.is-collapsible').forEach((g) => {
+      g.classList.add('is-collapsed');
+      const lbl = g.querySelector('.docs-group-label');
+      if (lbl) lbl.setAttribute('aria-expanded', 'false');
+    });
+
+    const toc = document.getElementById('docsTocContainer');
+    if (toc) toc.style.display = 'none';
+
+    if (window.history && window.history.replaceState && window.location.search) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }
+
+  if (initialHasExplicitTool) {
+    const syncOnReady = () => {
+      window.requestAnimationFrame(() => {
+        const activeBtn = document.querySelector('.docs-nav-btn.is-active');
+        if (activeBtn && activeBtn.dataset.target !== 'panel-faq') {
+          document.body.classList.remove('features-awaiting-selection');
+          syncMobilePickerWithNavBtn(activeBtn);
+        } else {
+          resetToEmptyInitialState();
+        }
+      });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', syncOnReady);
+    } else {
+      syncOnReady();
+    }
+  } else if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      window.requestAnimationFrame(resetToEmptyInitialState);
+    });
+  } else {
+    window.requestAnimationFrame(resetToEmptyInitialState);
+  }
+
   gameTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const gameKey = tab.dataset.filterGame;
@@ -102,22 +144,7 @@
   document.querySelectorAll('.docs-nav-btn').forEach((navBtn) => {
     navBtn.addEventListener('click', () => {
       document.body.classList.remove('features-awaiting-selection');
-      const targetId = navBtn.dataset.target;
-      const parentGroup = navBtn.closest('.docs-nav-group.is-collapsible');
-      const gameKey = parentGroup ? parentGroup.dataset.group : '';
-      if (gameKey) {
-        const matchTab = gameTabs.find((t) => t.dataset.filterGame === gameKey);
-        if (matchTab) {
-          gameTabs.forEach((t) => t.classList.toggle('active', t === matchTab));
-          const lbl = matchTab.querySelector('.tab-label');
-          renderProposedTools(gameKey, lbl ? lbl.textContent.trim() : gameKey);
-          if (toolGrid) {
-            toolGrid.querySelectorAll('.feat-mobile-tool-btn').forEach((b) => {
-              b.classList.toggle('active', b.dataset.target === targetId);
-            });
-          }
-        }
-      }
+      syncMobilePickerWithNavBtn(navBtn);
     });
   });
 

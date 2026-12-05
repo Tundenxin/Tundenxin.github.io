@@ -89,32 +89,49 @@
     });
   });
 
-  // Đồng bộ khi bấm trực tiếp trên Sidebar / Mobile Drawer / Quick Links
-  document.querySelectorAll('.docs-nav-btn').forEach((navBtn) => {
-    navBtn.addEventListener('click', () => {
-      document.body.classList.remove('guide-mobile-awaiting');
-      const targetId = navBtn.dataset.target;
-      const parentGroup = navBtn.closest('.docs-nav-group.is-collapsible');
-      const groupKey = parentGroup ? parentGroup.dataset.group : (targetId === 'panel-faq' ? 'faq' : '');
+  function syncPickerWithNavBtn(navBtn) {
+    if (!navBtn) return;
+    document.body.classList.remove('guide-mobile-awaiting');
+    const targetId = navBtn.dataset.target;
+    const parentGroup = navBtn.closest('.docs-nav-group.is-collapsible');
+    const groupKey = parentGroup ? parentGroup.dataset.group : (targetId === 'panel-faq' ? 'faq' : '');
 
-      if (groupKey === 'faq') {
-        gameTabs.forEach((t) => t.classList.toggle('active', t.dataset.filterGame === 'faq'));
-        if (toolBox) toolBox.hidden = true;
-      } else if (groupKey) {
-        const matchTab = gameTabs.find((t) => t.dataset.filterGame === groupKey);
-        if (matchTab) {
-          gameTabs.forEach((t) => t.classList.toggle('active', t === matchTab));
-          const lbl = matchTab.querySelector('.tab-label');
-          renderProposedGuides(groupKey, lbl ? lbl.textContent.trim() : groupKey);
-          if (toolGrid) {
-            toolGrid.querySelectorAll('.feat-mobile-tool-btn').forEach((b) => {
-              b.classList.toggle('active', b.dataset.target === targetId);
-            });
-          }
+    if (groupKey === 'faq') {
+      gameTabs.forEach((t) => t.classList.toggle('active', t.dataset.filterGame === 'faq'));
+      if (toolBox) toolBox.hidden = true;
+    } else if (groupKey) {
+      const matchTab = gameTabs.find((t) => t.dataset.filterGame === groupKey);
+      if (matchTab) {
+        gameTabs.forEach((t) => t.classList.toggle('active', t === matchTab));
+        const lbl = matchTab.querySelector('.tab-label');
+        renderProposedGuides(groupKey, lbl ? lbl.textContent.trim() : groupKey);
+        if (toolGrid) {
+          toolGrid.querySelectorAll('.feat-mobile-tool-btn').forEach((b) => {
+            b.classList.toggle('active', b.dataset.target === targetId);
+          });
         }
       }
-    });
+    }
+  }
+
+  // Đồng bộ khi bấm trực tiếp trên Sidebar / Mobile Drawer / Quick Links
+  document.querySelectorAll('.docs-nav-btn').forEach((navBtn) => {
+    navBtn.addEventListener('click', () => syncPickerWithNavBtn(navBtn));
   });
+
+  if (initialHasExplicitTool) {
+    const syncInitial = () => {
+      window.requestAnimationFrame(() => {
+        const activeBtn = document.querySelector('.docs-nav-btn.is-active');
+        if (activeBtn) syncPickerWithNavBtn(activeBtn);
+      });
+    };
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', syncInitial);
+    } else {
+      syncInitial();
+    }
+  }
 
   // Khi bấm các nút chuyển nhanh trong FAQ (hoặc Sửa lỗi), đảm bảo hiện nội dung trên Mobile
   document.querySelectorAll('.js-quick-doc-link, .js-switch-to-fix').forEach((el) => {

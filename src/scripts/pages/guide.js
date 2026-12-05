@@ -247,6 +247,9 @@
     // 1. Cập nhật trạng thái Active trên Panels
     articlePanels.forEach(p => p.classList.remove('is-active'));
     targetPanel.classList.add('is-active');
+    if (targetId !== 'panel-faq') {
+      document.body.classList.remove('features-awaiting-selection');
+    }
 
     // Tự động sinh bảng mục lục các bước bên phải cho bài viết này
     buildTableOfContents(targetPanel);
@@ -536,35 +539,80 @@
   // ------------------------------------------------------------------------
   // DEEP LINKING (Tự động mở bài khi truy cập có ?tool=... hoặc #hash)
   // ------------------------------------------------------------------------
+  function normalizeSlug(str) {
+    return (str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
+  function findMatchingNavBtn(rawTarget) {
+    const target = (rawTarget || '').trim().toLowerCase();
+    if (!target) return null;
+
+    const btnArr = Array.from(navBtns);
+    const targetClean = target.replace(/-\d+$/, '');
+    const targetNorm = normalizeSlug(target);
+
+    // 1. Khớp chính xác data-tool (bỏ qua nút placeholder ẩn)
+    let match = btnArr.find(btn => !btn.hidden && (btn.dataset.tool || '').toLowerCase() === target);
+    if (match) return match;
+
+    // 2. Khớp alias bỏ hậu tố số (vd: ?tool=unistar-11 <-> data-tool="unistar")
+    match = btnArr.find(btn => {
+      if (btn.hidden) return false;
+      const t = (btn.dataset.tool || '').toLowerCase();
+      return t && (t.replace(/-\d+$/, '') === targetClean);
+    });
+    if (match) return match;
+
+    // 3. Khớp theo target ID (vd: panel-shika-pc, panel-feat-waku-alpha)
+    match = btnArr.find(btn => {
+      if (btn.hidden) return false;
+      const tid = (btn.dataset.target || '').toLowerCase();
+      return tid === target || tid === `panel-${target}` || tid === `panel-feat-${target}`;
+    });
+    if (match) return match;
+
+    // 4. Khớp chính xác theo tên hiển thị đã chuẩn hóa slug
+    match = btnArr.find(btn => {
+      if (btn.hidden) return false;
+      const textEl = btn.querySelector('.docs-nav-text');
+      const label = textEl ? textEl.textContent : btn.textContent;
+      return normalizeSlug(label) === targetNorm;
+    });
+    if (match) return match;
+
+    // 5. Khớp tiền tố đầu tiên (ưu tiên bản chính, không bị ghi đè bởi bản -mobile/-ios ở sau)
+    match = btnArr.find(btn => {
+      if (btn.hidden) return false;
+      const t = (btn.dataset.tool || '').toLowerCase();
+      const textEl = btn.querySelector('.docs-nav-text');
+      const labelNorm = normalizeSlug(textEl ? textEl.textContent : btn.textContent);
+      return t.startsWith(target) || labelNorm.startsWith(targetNorm);
+    });
+    if (match) return match;
+
+    // 6. Khớp chứa chuỗi đầu tiên
+    return btnArr.find(btn => {
+      if (btn.hidden) return false;
+      const t = (btn.dataset.tool || '').toLowerCase();
+      const text = btn.textContent.toLowerCase();
+      return t.includes(target) || text.includes(target);
+    }) || null;
+  }
+
   function initDeepLink() {
     const urlParams = new URLSearchParams(window.location.search);
     const rawTarget = urlParams.get('tool') || window.location.hash.replace('#', '');
     const target = rawTarget ? rawTarget.trim().toLowerCase() : '';
 
     if (target) {
-      // 1. Khớp chính xác data-tool
-      let matchBtn = document.querySelector(`.docs-nav-btn[data-tool="${target}"]`);
-
-      // 2. Khớp theo target ID (vd: panel-shika-pc)
-      if (!matchBtn) {
-        matchBtn = document.querySelector(`.docs-nav-btn[data-target="${target}"]`) ||
-                   document.querySelector(`.docs-nav-btn[data-target="panel-${target}"]`);
-      }
-
-      // 3. Khớp mờ theo tiêu đề hoặc slug
-      if (!matchBtn) {
-        navBtns.forEach(btn => {
-          const t = (btn.dataset.tool || '').toLowerCase();
-          const text = btn.textContent.toLowerCase();
-          if (t.includes(target) || text.includes(target)) {
-            matchBtn = btn;
-          }
-        });
-      }
-
+      const matchBtn = findMatchingNavBtn(target);
       if (matchBtn) {
-        const targetId = matchBtn.dataset.target;
-        switchDoc(targetId, matchBtn);
+        switchDoc(matchBtn.dataset.target, matchBtn);
         return;
       }
     }
@@ -578,10 +626,12 @@
     }
   }
 
-  // Khởi chạy khi DOM sẵn sàng
+  // Khởi chạy khi DOM sẵn sàng & hỗ trợ chuyển hash
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initDeepLink);
   } else {
     initDeepLink();
   }
+  window.addEventListener('hashchange', initDeepLink);
+  window.addEventListener('popstate', initDeepLink);
 })();
