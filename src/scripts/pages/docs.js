@@ -23,9 +23,9 @@ function setupCopyBtn(btnId, link, feedbackText = '✓ Đã chép link!') {
   });
 }
 function initDocsCopy() {
-  setupCopyBtn('copyShikaBtn', 'https://gofile.io/d/2tPMUx67');
-  setupCopyBtn('copyUnicoreBtn', 'https://gofile.io/d/WlGz4Pvt');
-  setupCopyBtn('copyDmshbyBtn', 'https://gofile.io/d/LFsW9PZA');
+  setupCopyBtn('copyShikaBtn', 'https://pixeldrain.dev/u/aDj6s4k9');
+  setupCopyBtn('copyUnicoreBtn', 'https://pixeldrain.dev/u/3HKd2ReW');
+  setupCopyBtn('copyDmshbyBtn', 'https://pixeldrain.dev/u/c2xFp5C4');
 }
 
 if (document.readyState === 'loading') {
