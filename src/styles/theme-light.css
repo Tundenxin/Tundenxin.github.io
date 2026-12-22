@@ -133,7 +133,7 @@ body:not(.guide-page) .nav {
 .brand-light-emblem {
   width: 34px;
   height: 34px;
-  border-radius: 50%;
+  border-radius: 8px;
   background: transparent;
   padding: 0;
   overflow: hidden;
@@ -303,7 +303,7 @@ body.landing-page .shika-hero-inner {
 .shika-avatar-box {
   width: clamp(90px, 11vh, 114px) !important;
   height: clamp(90px, 11vh, 114px) !important;
-  border-radius: 50% !important;
+  border-radius: 16px !important;
 }
 
 .hero-profile-copy {
