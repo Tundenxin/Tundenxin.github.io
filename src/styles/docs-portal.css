@@ -1643,3 +1643,138 @@
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   IMAGE LIGHTBOX (Bấm vào ảnh hướng dẫn để xem phóng to)
+   ========================================================================== */
+.docs-article-panel .doc-step-image img,
+.docs-article-panel .markdown img,
+.docs-article-panel figure img {
+  cursor: zoom-in;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.docs-article-panel .doc-step-image img:hover,
+.docs-article-panel .markdown img:hover,
+.docs-article-panel figure img:hover {
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.55), 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+.docs-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(8, 12, 24, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.docs-lightbox-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.docs-lightbox-toolbar {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.docs-lightbox-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(15, 23, 42, 0.88);
+  color: #f8fafc;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.docs-lightbox-btn:hover {
+  background: rgba(30, 41, 59, 0.96);
+  border-color: rgba(56, 189, 248, 0.65);
+}
+
+.docs-lightbox-btn.close-btn {
+  width: 38px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.docs-lightbox-stage {
+  max-width: 96vw;
+  max-height: calc(100vh - 110px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  border-radius: 12px;
+}
+
+.docs-lightbox-overlay.is-zoomed .docs-lightbox-stage {
+  display: block;
+  max-width: 96vw;
+  max-height: calc(100vh - 110px);
+}
+
+.docs-lightbox-img {
+  display: block;
+  max-width: 94vw;
+  max-height: calc(100vh - 120px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  cursor: zoom-in;
+  user-select: none;
+}
+
+.docs-lightbox-overlay.is-zoomed .docs-lightbox-img {
+  max-width: none;
+  max-height: none;
+  width: auto;
+  height: auto;
+  cursor: zoom-out;
+}
+
+.docs-lightbox-caption {
+  margin-top: 12px;
+  max-width: min(760px, 92vw);
+  text-align: center;
+  color: #e2e8f0;
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.docs-lightbox-hint {
+  display: block;
+  margin-top: 4px;
+  color: #94a3b8;
+  font-size: 12px;
+}

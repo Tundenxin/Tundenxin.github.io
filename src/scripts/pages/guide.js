@@ -683,4 +683,112 @@
       if (picker) picker.classList.remove('is-collapsed');
     }
   };
+
+  // ------------------------------------------------------------------------
+  // IMAGE LIGHTBOX (Bấm vào ảnh hướng dẫn để phóng to xem rõ)
+  // ------------------------------------------------------------------------
+  (function initImageLightbox() {
+    const IMAGE_SELECTOR = '.docs-article-panel .doc-step-image img, .docs-article-panel .markdown img, .docs-article-panel figure img';
+    let overlay = null;
+    let stage = null;
+    let imgEl = null;
+    let captionTextEl = null;
+    let zoomBtn = null;
+    let prevBodyOverflow = '';
+
+    function ensureLightbox() {
+      if (overlay) return overlay;
+      overlay = document.createElement('div');
+      overlay.id = 'docsImageLightbox';
+      overlay.className = 'docs-lightbox-overlay';
+      overlay.setAttribute('role', 'dialog');
+      overlay.setAttribute('aria-modal', 'true');
+      overlay.setAttribute('aria-label', 'Xem ảnh phóng to');
+      overlay.setAttribute('aria-hidden', 'true');
+      overlay.innerHTML =
+        '<div class="docs-lightbox-toolbar">' +
+          '<button type="button" class="docs-lightbox-btn zoom-btn" id="docsLightboxZoomBtn">🔍 Phóng to 100%</button>' +
+          '<button type="button" class="docs-lightbox-btn close-btn" id="docsLightboxCloseBtn" aria-label="Đóng ảnh" title="Đóng (ESC)">×</button>' +
+        '</div>' +
+        '<div class="docs-lightbox-stage" id="docsLightboxStage">' +
+          '<img class="docs-lightbox-img" id="docsLightboxImg" alt="">' +
+        '</div>' +
+        '<div class="docs-lightbox-caption">' +
+          '<span id="docsLightboxCaptionText"></span>' +
+          '<span class="docs-lightbox-hint">Bấm vào ảnh để phóng to 100% • Nhấn ESC hoặc bấm ra ngoài để đóng</span>' +
+        '</div>';
+      document.body.appendChild(overlay);
+
+      stage = overlay.querySelector('#docsLightboxStage');
+      imgEl = overlay.querySelector('#docsLightboxImg');
+      captionTextEl = overlay.querySelector('#docsLightboxCaptionText');
+      zoomBtn = overlay.querySelector('#docsLightboxZoomBtn');
+      const closeBtn = overlay.querySelector('#docsLightboxCloseBtn');
+
+      function setZoom(zoomed) {
+        overlay.classList.toggle('is-zoomed', zoomed);
+        if (zoomBtn) {
+          zoomBtn.textContent = zoomed ? '🔎 Thu gọn' : '🔍 Phóng to 100%';
+        }
+        if (stage) {
+          stage.scrollTop = 0;
+          stage.scrollLeft = 0;
+        }
+      }
+
+      function closeLightbox() {
+        if (!overlay || !overlay.classList.contains('is-open')) return;
+        overlay.classList.remove('is-open', 'is-zoomed');
+        overlay.setAttribute('aria-hidden', 'true');
+        if (zoomBtn) zoomBtn.textContent = '🔍 Phóng to 100%';
+        document.body.style.overflow = prevBodyOverflow;
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setZoom(!overlay.classList.contains('is-zoomed'));
+        });
+      }
+      if (imgEl) {
+        imgEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setZoom(!overlay.classList.contains('is-zoomed'));
+        });
+      }
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay || e.target === stage) {
+          closeLightbox();
+        }
+      });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay && overlay.classList.contains('is-open')) {
+          closeLightbox();
+        }
+      });
+
+      overlay._openWith = function (src, alt) {
+        prevBodyOverflow = document.body.style.overflow;
+        imgEl.src = src;
+        imgEl.alt = alt || 'Ảnh hướng dẫn';
+        if (captionTextEl) captionTextEl.textContent = alt || '';
+        setZoom(false);
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      };
+
+      return overlay;
+    }
+
+    document.addEventListener('click', (e) => {
+      const targetImg = e.target.closest ? e.target.closest(IMAGE_SELECTOR) : null;
+      if (!targetImg || targetImg.closest('a')) return;
+      const src = targetImg.currentSrc || targetImg.getAttribute('src');
+      if (!src) return;
+      e.preventDefault();
+      ensureLightbox()._openWith(src, targetImg.getAttribute('alt') || '');
+    });
+  })();
 })();
