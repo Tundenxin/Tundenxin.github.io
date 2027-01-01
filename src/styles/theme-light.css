@@ -1769,6 +1769,17 @@ html:not([data-theme="dark"]) .docs-main-content .doc-guide-panel {
   padding: 0 !important;
 }
 
+html:not([data-theme="dark"]) .doc-step-badge {
+  background: #dbeafe;
+  color: #0f172a;
+  border: 1.5px solid #93c5fd;
+  box-shadow: none;
+}
+
+html:not([data-theme="dark"]) .doc-step-badge::before {
+  background: #2563eb;
+}
+
 html:not([data-theme="dark"]) .doc-troubleshoot-box h4 { color: #b45309; }
 html:not([data-theme="dark"]) .doc-troubleshoot-box ul { color: #334155; }
 html:not([data-theme="dark"]) .doc-warning-banner { background: #fef2f2; border-color: #fecaca; box-shadow: none; }
@@ -2332,6 +2343,17 @@ html[data-theme="dark"] .doc-guide-panel {
 html[data-theme="dark"] .docs-gitbook-page .markdown details.expandable {
   background: #191b21 !important;
   border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-theme="dark"] .doc-step-badge {
+  background: rgba(56, 189, 248, 0.14);
+  color: #f8fafc;
+  border: 1.5px solid rgba(56, 189, 248, 0.48);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .doc-step-badge::before {
+  background: #38bdf8;
 }
 
 html[data-theme="dark"] .docs-gitbook-page .markdown details.expandable[open] {
