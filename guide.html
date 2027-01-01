@@ -94,6 +94,35 @@
           </button>
         </div>
 
+        <!-- Waku (Phần riêng) -->
+        <div class="docs-nav-group is-collapsible is-collapsed" data-group="waku">
+          <div class="docs-group-label" role="button" tabindex="0" aria-expanded="false">
+            <span class="docs-group-label-text"><img src="src/assets/images/tools/tool-waku.jpg" alt="" class="docs-group-icon"> Waku</span>
+            <span class="docs-group-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </div>
+          <div class="docs-group-items">
+            <button type="button" class="docs-nav-btn" data-target="panel-waku" data-tool="waku-alpha-lofi">
+              <img src="src/assets/images/tools/tool-waku.jpg" alt="Waku Alpha/Lofi ( PC )" class="docs-nav-icon">
+              <span class="docs-nav-text">Waku Alpha/Lofi ( PC )</span>
+              <span class="docs-nav-tag free">FREE</span>
+            </button>
+            <button type="button" class="docs-nav-btn" data-target="panel-waku-quickfix" data-tool="khac-phuc-loi-nhanh">
+              <img src="src/assets/images/tools/tool-waku.jpg" alt="Khắc phục lỗi nhanh" class="docs-nav-icon">
+              <span class="docs-nav-text">Khắc phục lỗi nhanh</span>
+              <span class="docs-badge badge-fix">FIX</span>
+            </button>
+            <button type="button" class="docs-nav-btn" data-target="panel-trouble-waku" data-tool="fix-loi-waku">
+              <img src="src/assets/images/tools/tool-waku.jpg" alt="Fix Lỗi Waku" class="docs-nav-icon">
+              <span class="docs-nav-text">Fix Lỗi Waku</span>
+              <span class="docs-badge badge-fix">FIX</span>
+            </button>
+          </div>
+        </div>
+
 
         <!-- 7. Khắc phục sự cố (Đồng bộ từ shop.wibuzstore.com/docs) -->
         <div class="docs-nav-group is-collapsible is-collapsed" data-group="troubleshooting">
@@ -155,11 +184,6 @@
               <span class="docs-nav-text">C&#244;ng cụ tắt VBS / Hyper-V</span>
               <span class="docs-badge badge-fix">FIX</span>
             </button>
-            <button type="button" class="docs-nav-btn" data-target="panel-trouble-waku" data-tool="fix-loi-waku">
-              <img src="src/assets/images/tools/tool-waku.jpg" alt="Fix Lỗi Waku" class="docs-nav-icon">
-              <span class="docs-nav-text">Fix Lỗi Waku</span>
-              <span class="docs-badge badge-fix">FIX</span>
-            </button>
           </div>
         </div>
 
@@ -213,11 +237,6 @@
             <button type="button" class="docs-nav-btn" data-target="panel-mgi" data-tool="mgi">
               <img src="src/assets/images/tools/tool-minty-gi-mobile-android.png" alt="Minty-GI-Mobile" class="docs-nav-icon">
               <span class="docs-nav-text">Minty-GI-Mobile</span>
-            </button>
-            <button type="button" class="docs-nav-btn" data-target="panel-waku" data-tool="waku-alpha-lofi">
-              <img src="src/assets/images/tools/tool-waku.jpg" alt="Waku Alpha/Lofi ( PC )" class="docs-nav-icon">
-              <span class="docs-nav-text">Waku Alpha/Lofi ( PC )</span>
-              <span class="docs-nav-tag free">FREE</span>
             </button>
             <button type="button" class="docs-nav-btn" data-target="panel-gi-compare" data-tool="compare-features">
               <span class="docs-nav-icon-text">📊</span>
@@ -604,10 +623,15 @@
 
         <div class="feat-mobile-picker" id="featMobilePicker">
           <div class="game-filter-tabs" id="featureGameFilterTabs" aria-label="Chọn game xem hướng dẫn">
+            <button type="button" class="game-tab-btn" data-filter-game="waku">
+              <img src="src/assets/images/tools/tool-waku.jpg" alt="Waku" class="game-tab-img">
+              <span class="tab-label">Waku</span>
+              <span class="tab-badge">3</span>
+            </button>
             <button type="button" class="game-tab-btn" data-filter-game="genshin">
               <img src="src/assets/images/games/game-genshin.webp" alt="Genshin Impact" class="game-tab-img">
               <span class="tab-label">Genshin Impact</span>
-              <span class="tab-badge">15</span>
+              <span class="tab-badge">14</span>
             </button>
             <button type="button" class="game-tab-btn" data-filter-game="hsr">
               <img src="src/assets/images/games/game-hsr.webp" alt="Honkai: Star Rail" class="game-tab-img">
@@ -687,7 +711,7 @@
             <button type="button" class="game-tab-btn" data-filter-game="troubleshooting">
               <span class="game-tab-all-icon">🛠️</span>
               <span class="tab-label">Khắc phục sự cố</span>
-              <span class="tab-badge">11</span>
+              <span class="tab-badge">10</span>
             </button>
             <button type="button" class="game-tab-btn" data-filter-game="faq">
               <span class="game-tab-all-icon">❓</span>
@@ -1389,11 +1413,52 @@
           </div>
         </section>
 
+<!-- Khắc phục lỗi nhanh Waku -->
+        <section class="video-panel doc-guide-panel docs-article-panel" id="panel-waku-quickfix">
+          <div class="docs-gitbook-page">
+            <header class="docs-gitbook-header">
+              <div class="docs-gitbook-crumbs">Waku / FIX ERRORS</div>
+              <h1 class="docs-gitbook-title">Khắc phục lỗi nhanh</h1>
+            </header>
+            <div class="markdown">
+              <p>Cách khắc phục lỗi <strong>Mapper thoát mã exit code: 5 nhưng status page không báo armed/kernel.</strong> và 1 số lỗi khác trực tiếp ngay trong <strong>Waku Launcher</strong>.</p>
+              <figure class="figure" style="max-width: 564px;">
+                <img src="src/assets/images/guides/guide-waku-quickfix-error.png" alt="Lỗi Mapper thoát mã exit code: 5 nhưng status page không báo armed/kernel." loading="lazy" class="inline-image" style="max-width: 564px !important;"/>
+              </figure>
+
+              <h2 id="waku-quickfix-1" class="heading"><a href="#waku-quickfix-1" class="heading-anchor" aria-label="Link to Bước 1">#</a>1. Vào Hệ thống (System)</h2>
+              <ul>
+                <li>Mở mục <strong>Hệ thống (System)</strong> trong Waku Launcher và ấn vào nút <strong>Fix</strong>.</li>
+                <li>Đợi 1 lúc để hệ thống kiểm tra.</li>
+              </ul>
+              <figure class="figure">
+                <img src="src/assets/images/guides/guide-waku-quickfix-step1.jpg" alt="Bước 1: Vào Hệ thống (System) và ấn nút Fix" loading="lazy" class="inline-image"/>
+              </figure>
+
+              <h2 id="waku-quickfix-2" class="heading"><a href="#waku-quickfix-2" class="heading-anchor" aria-label="Link to Bước 2">#</a>2. Ấn vào Tiếp tục</h2>
+              <ul>
+                <li>Ấn vào nút <strong>Tiếp tục</strong> để tiến hành Fix.</li>
+              </ul>
+              <figure class="figure">
+                <img src="src/assets/images/guides/guide-waku-quickfix-step2.jpg" alt="Bước 2: Ấn vào Tiếp tục để tiến hành Fix" loading="lazy" class="inline-image"/>
+              </figure>
+
+              <h2 id="waku-quickfix-3" class="heading"><a href="#waku-quickfix-3" class="heading-anchor" aria-label="Link to Bước 3">#</a>3. Khởi động lại</h2>
+              <ul>
+                <li>Ấn vào nút <strong>Khởi động lại</strong> để Restart lại máy.</li>
+              </ul>
+              <figure class="figure">
+                <img src="src/assets/images/guides/guide-waku-quickfix-step3.jpg" alt="Bước 3: Ấn Khởi động lại để Restart lại máy" loading="lazy" class="inline-image"/>
+              </figure>
+            </div>
+          </div>
+        </section>
+
 <!-- 11. Fix Lỗi Waku -->
         <section class="video-panel doc-guide-panel docs-article-panel" id="panel-trouble-waku">
           <div class="docs-gitbook-page">
             <header class="docs-gitbook-header">
-              <div class="docs-gitbook-crumbs">Khắc phục sự cố / FIX ERRORS</div>
+              <div class="docs-gitbook-crumbs">Waku / FIX ERRORS</div>
               <h1 class="docs-gitbook-title">Fix Lỗi Waku</h1>
             </header>
             <div class="markdown">
@@ -1454,10 +1519,11 @@
             <div class="doc-step-card">
               <div class="doc-step-badge">BƯỚC 1</div>
               <div class="doc-step-content">
-                <h3>Tham gia nhóm Discord Tun Den Xin</h3>
+                <h3>Tham gia nhóm Discord Tun Den Xin &amp; Wakubi</h3>
                 <p>Truy cập và tham gia server Discord của shop để lấy file tải tool và nhận key miễn phí:</p>
-                <div style="margin-top:10px;">
+                <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;">
                   <a href="https://discord.gg/YK9gyPh3SF" target="_blank" rel="noopener noreferrer" class="doc-hotkey-badge" style="display:inline-flex;align-items:center;gap:6px;color:#38bdf8;border-color:#38bdf8;background:rgba(56,189,248,0.12);text-decoration:none;padding:6px 14px;">💬 Tham gia Discord Tun Den Xin</a>
+                  <a href="https://discord.gg/eGkwfAQKMF" target="_blank" rel="noopener noreferrer" class="doc-hotkey-badge" style="display:inline-flex;align-items:center;gap:6px;color:#a78bfa;border-color:#a78bfa;background:rgba(167,139,250,0.12);text-decoration:none;padding:6px 14px;">💬 Tham gia Discord Wakubi</a>
                 </div>
               </div>
             </div>
@@ -1466,10 +1532,10 @@
             <div class="doc-step-card">
               <div class="doc-step-badge">BƯỚC 2</div>
               <div class="doc-step-content">
-                <h3>Vào kênh waku-download tải Tool Alpha/Lofi</h3>
-                <p>Trong Discord, mở kênh <span class="doc-hotkey-badge">#waku-download</span> và tải phiên bản <strong>Alpha</strong> hoặc <strong>Lofi</strong> bạn muốn sử dụng (ví dụ <code class="inline-code">WakuLauncher_Alpha_v1.2.0.protected.exe</code> hoặc <code class="inline-code">WakuLauncher_Lofi_v1.3.0.protected.exe</code>).</p>
-                <div class="doc-step-image" style="max-width:360px;">
-                  <img src="src/assets/images/guides/guide-waku-step2.png" alt="Bước 2: Tải tool Alpha/Lofi tại kênh waku-download" loading="lazy">
+                <h3>Vào kênh Waku-Getkey chọn tải Download Launcher</h3>
+                <p>Trong Discord, mở kênh <span class="doc-hotkey-badge">#waku-getkey</span> chọn tải <strong>Download Launcher</strong>.</p>
+                <div class="doc-step-image" style="max-width:553px;">
+                  <img src="src/assets/images/guides/guide-waku-step2-download.png" alt="Bước 2: Vào kênh #waku-getkey chọn tải Download Launcher" loading="lazy">
                 </div>
               </div>
             </div>
@@ -1479,7 +1545,10 @@
               <div class="doc-step-badge">BƯỚC 3</div>
               <div class="doc-step-content">
                 <h3>Lấy Key Free tại kênh Waku-Getkey</h3>
-                <p>Chuyển sang kênh <span class="doc-hotkey-badge">#Waku-Getkey</span> trong nhóm Discord Tun Den Xin để nhận mã Key miễn phí và sao chép lại key.</p>
+                <p>Chọn <strong>Key Free</strong> để tiến hành lấy Link để nhận Key.</p>
+                <div class="doc-step-image" style="max-width:556px;">
+                  <img src="src/assets/images/guides/guide-waku-step3-getkey.png" alt="Bước 3: Chọn Key Free để lấy Link nhận Key tại kênh Waku-Getkey" loading="lazy">
+                </div>
               </div>
             </div>
 
@@ -1501,6 +1570,12 @@
               <div class="doc-step-content">
                 <h3>Chọn đường dẫn đến file GenshinImpact.exe</h3>
                 <p>Ngay trong mục <strong>Cài đặt</strong>, tìm đến phần <strong>Đường dẫn Game</strong> → bấm nút <span class="doc-hotkey-badge">Chọn .exe...</span> và chọn đúng file <code class="inline-code">GenshinImpact.exe</code> trong thư mục cài game của bạn → bấm <strong>Lưu</strong>.</p>
+                <div style="margin:12px 0;">
+                  <a href="https://youtu.be/Wy60v5IgO2M" target="_blank" rel="noopener noreferrer" class="doc-hotkey-badge" style="display:inline-flex;align-items:center;gap:6px;color:#f87171;border-color:#f87171;background:rgba(248,113,113,0.12);text-decoration:none;padding:6px 14px;">▶️ Video hướng dẫn tìm đường dẫn Game (YouTube) ↗</a>
+                </div>
+                <div style="max-width:580px;margin:12px 0;border-radius:12px;overflow:hidden;border:1px solid rgba(148,163,184,0.22);aspect-ratio:16/9;background:#0b1120;">
+                  <iframe data-src="https://www.youtube.com/embed/Wy60v5IgO2M" title="Video hướng dẫn tìm đường dẫn Game" style="width:100%;height:100%;border:0;display:block;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
                 <div class="doc-step-image" style="max-width:580px;">
                   <img src="src/assets/images/guides/guide-waku-step5.png" alt="Bước 5: Chọn file GenshinImpact.exe và bấm Lưu" loading="lazy">
                 </div>
